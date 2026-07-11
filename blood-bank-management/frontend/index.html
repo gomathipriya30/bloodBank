@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-shell">
+
+  <!-- Brand / hero panel -->
+  <div class="auth-brand">
+    <div class="brand-mark">
+      <svg class="drop" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1C12 1 3 12.5 3 18.5C3 23.7467 7.02944 26.9 12 26.9C16.9706 26.9 21 23.7467 21 18.5C21 12.5 12 1 12 1Z" fill="#A61C3C" stroke="#C9A227" stroke-width="0.5"/>
+      </svg>
+      LifeLine
+    </div>
+
+    <div class="auth-brand-copy">
+      <span class="eyebrow">Blood Bank Management System</span>
+      <h1>Every unit tracked. Every donor trusted. Every patient covered.</h1>
+      <p>A single, secure record for donors, inventory, and requests — built for the pace of a working blood bank.</p>
+    </div>
+
+    <svg class="pulse-line" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 L120,30 L145,30 L160,8 L178,52 L196,30 L230,30 L250,30 L265,18 L280,42 L295,30 L600,30" />
+    </svg>
+
+    <div class="vitals-row">
+      <div class="vital"><span class="num">8</span><span class="label">Blood types tracked</span></div>
+      <div class="vital"><span class="num">24/7</span><span class="label">Request monitoring</span></div>
+      <div class="vital"><span class="num">100%</span><span class="label">Audit-logged records</span></div>
+    </div>
+  </div>
+
+  <!-- Auth form panel -->
+  <div class="auth-panel">
+    <div class="auth-card">
+      <span class="eyebrow">Welcome back</span>
+      <h2>Sign in to your account</h2>
+      <p class="sub">Access donor records, inventory, and requests.</p>
+
+      <div id="formMsg" class="form-msg"></div>
+
+      <div class="role-toggle" role="tablist" aria-label="Sign in as">
+        <button type="button" class="active" data-role="STAFF" role="tab" aria-selected="true">Staff / Doctor</button>
+        <button type="button" data-role="DONOR" role="tab" aria-selected="false">Donor / Patient</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input class="input" type="email" id="email" name="email" placeholder="you@hospital.org" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Sign in</button>
+      </form>
+
+      <p class="auth-foot">Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

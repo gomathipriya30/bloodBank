@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inventory">
+<div class="app-shell">
+  <div id="sidebarMount"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Inventory</span>
+        <h1>Blood stock levels</h1>
+      </div>
+      <div class="topbar-actions">
+        <span class="text-soft" style="font-size:0.85rem;">Units adjust instantly and are logged.</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="vial-grid" id="vialGrid"></div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Adjust stock</h3></div>
+        <div class="panel-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Blood type</th><th>Units available</th><th>Status</th><th>Last updated</th><th>Adjust</th></tr>
+            </thead>
+            <tbody id="inventoryBody">
+              <tr><td colspan="5" class="text-soft">Loading inventory…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/inventory.js"></script>
+</body>
+</html>

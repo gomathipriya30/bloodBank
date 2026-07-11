@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-shell">
+
+  <div class="auth-brand">
+    <div class="brand-mark">
+      <svg class="drop" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 1C12 1 3 12.5 3 18.5C3 23.7467 7.02944 26.9 12 26.9C16.9706 26.9 21 23.7467 21 18.5C21 12.5 12 1 12 1Z" fill="#A61C3C" stroke="#C9A227" stroke-width="0.5"/>
+      </svg>
+      LifeLine
+    </div>
+
+    <div class="auth-brand-copy">
+      <span class="eyebrow">Join the network</span>
+      <h1>One record, from first donation to every unit dispensed.</h1>
+      <p>Register as a donor to track your eligibility and history, or as clinical staff to manage inventory and requests.</p>
+    </div>
+
+    <svg class="pulse-line" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,30 L120,30 L145,30 L160,8 L178,52 L196,30 L230,30 L250,30 L265,18 L280,42 L295,30 L600,30" />
+    </svg>
+
+    <div class="vitals-row">
+      <div class="vital"><span class="num">56d</span><span class="label">Min. donation interval</span></div>
+      <div class="vital"><span class="num">450ml</span><span class="label">Per whole-blood unit</span></div>
+      <div class="vital"><span class="num">1</span><span class="label">Donation saves up to 3 lives</span></div>
+    </div>
+  </div>
+
+  <div class="auth-panel">
+    <div class="auth-card">
+      <span class="eyebrow">Get started</span>
+      <h2>Create your account</h2>
+      <p class="sub">It only takes a minute.</p>
+
+      <div id="formMsg" class="form-msg"></div>
+
+      <div class="role-toggle" role="tablist" aria-label="Register as">
+        <button type="button" class="active" data-role="DONOR" role="tab" aria-selected="true">Donor / Patient</button>
+        <button type="button" data-role="STAFF" role="tab" aria-selected="false">Staff / Doctor</button>
+      </div>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input class="input" type="text" id="fullName" name="fullName" placeholder="Anjali Sharma" required>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input class="input" type="email" id="email" name="email" placeholder="you@hospital.org" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password">
+        </div>
+
+        <div class="field" id="bloodTypeField">
+          <label for="bloodType">Blood type</label>
+          <select class="input" id="bloodType" name="bloodType">
+            <option value="">Select blood type</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <div class="field" id="specializationField" style="display:none;">
+          <label for="specialization">Department / specialization</label>
+          <input class="input" type="text" id="specialization" name="specialization" placeholder="Hematology, Emergency, etc.">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input class="input" type="tel" id="phone" name="phone" placeholder="+91 98765 43210">
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Create account</button>
+      </form>
+
+      <p class="auth-foot">Already registered? <a href="index.html">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

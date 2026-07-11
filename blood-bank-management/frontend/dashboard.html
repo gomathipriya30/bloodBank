@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overview · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+<div class="app-shell">
+  <div id="sidebarMount"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Dashboard</span>
+        <h1>Good to see you<span id="greetName"></span></h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="requests.html" class="btn btn-ghost btn-sm">View requests</a>
+        <a href="donors.html" class="btn btn-primary btn-sm">Add donor</a>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="stat-grid" id="statGrid">
+        <!-- filled by dashboard.js -->
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Blood inventory by type</h3>
+          <a href="inventory.html" class="btn btn-ghost btn-sm">Manage inventory</a>
+        </div>
+        <div class="panel-body">
+          <div class="vial-grid" id="vialGrid">
+            <!-- filled by dashboard.js -->
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Recent blood requests</h3>
+          <a href="requests.html" class="btn btn-ghost btn-sm">View all</a>
+        </div>
+        <div class="panel-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Patient</th><th>Blood type</th><th>Units</th><th>Urgency</th><th>Status</th><th>Requested</th></tr>
+            </thead>
+            <tbody id="recentRequestsBody">
+              <tr><td colspan="6" class="text-soft">Loading recent requests…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

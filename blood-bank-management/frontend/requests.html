@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requests · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="requests">
+<div class="app-shell">
+  <div id="sidebarMount"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Requests</span>
+        <h1>Blood requests</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="openAddRequest">+ New request</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All requests</h3>
+          <select class="input" id="statusFilter" style="max-width:180px;">
+            <option value="">All statuses</option>
+            <option value="PENDING">Pending</option>
+            <option value="FULFILLED">Fulfilled</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
+        </div>
+        <div class="panel-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Patient</th><th>Blood type</th><th>Units</th><th>Urgency</th><th>Requested by</th><th>Status</th><th>Requested</th><th></th></tr>
+            </thead>
+            <tbody id="requestsBody">
+              <tr><td colspan="8" class="text-soft">Loading requests…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- New request modal -->
+<div class="modal-backdrop" id="reqModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>New blood request</h3>
+      <button class="modal-close" id="closeReqModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="reqForm">
+      <div class="modal-body">
+        <div id="reqFormMsg" class="form-msg"></div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="patientName">Patient name</label>
+            <input class="input" id="patientName" required>
+          </div>
+          <div class="field">
+            <label for="reqBloodType">Blood type needed</label>
+            <select class="input" id="reqBloodType" required>
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reqUnits">Units required</label>
+            <input class="input" id="reqUnits" type="number" min="1" max="20" value="1" required>
+          </div>
+          <div class="field">
+            <label for="reqUrgency">Urgency</label>
+            <select class="input" id="reqUrgency" required>
+              <option value="ROUTINE">Routine</option>
+              <option value="URGENT">Urgent</option>
+              <option value="CRITICAL">Critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reqHospital">Hospital / ward</label>
+            <input class="input" id="reqHospital" placeholder="Ward 4, ICU, etc.">
+          </div>
+          <div class="field full">
+            <label for="reqNotes">Notes (optional)</label>
+            <textarea class="input" id="reqNotes" rows="3" placeholder="Any relevant clinical context"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelReqModal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveReqBtn">Submit request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/requests.js"></script>
+</body>
+</html>

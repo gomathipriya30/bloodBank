@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donors · LifeLine Blood Bank</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="donors">
+<div class="app-shell">
+  <div id="sidebarMount"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Registry</span>
+        <h1>Donors</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="openAddDonor">+ Add donor</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>All donors</h3>
+          <input class="input" style="max-width:220px;" type="search" id="searchDonor" placeholder="Search by name or type…">
+        </div>
+        <div class="panel-body table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Blood type</th><th>Phone</th><th>Last donation</th><th>Eligibility</th><th></th></tr>
+            </thead>
+            <tbody id="donorsBody">
+              <tr><td colspan="6" class="text-soft">Loading donors…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Add donor modal -->
+<div class="modal-backdrop" id="donorModalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Add a new donor</h3>
+      <button class="modal-close" id="closeDonorModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="donorForm">
+      <div class="modal-body">
+        <div id="donorFormMsg" class="form-msg"></div>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="donorName">Full name</label>
+            <input class="input" id="donorName" required>
+          </div>
+          <div class="field">
+            <label for="donorBloodType">Blood type</label>
+            <select class="input" id="donorBloodType" required>
+              <option value="">Select</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="donorPhone">Phone</label>
+            <input class="input" id="donorPhone" type="tel" required>
+          </div>
+          <div class="field">
+            <label for="donorEmail">Email</label>
+            <input class="input" id="donorEmail" type="email">
+          </div>
+          <div class="field">
+            <label for="donorAge">Age</label>
+            <input class="input" id="donorAge" type="number" min="18" max="65">
+          </div>
+          <div class="field full">
+            <label for="donorLastDonation">Last donation date (if any)</label>
+            <input class="input" id="donorLastDonation" type="date">
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelDonorModal">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="saveDonorBtn">Save donor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/donors.js"></script>
+</body>
+</html>
